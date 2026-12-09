@@ -1,9 +1,9 @@
-stages: [test, deploy]
+stages: [test, build, deploy]
 
 include:
   - project: martin/ci-deploy
-    ref: v4
-    file: templates/deploy.gitlab-ci.yml
+    ref: v8.1.2  # a protected tag, never a branch
+    file: templates/build-image.gitlab-ci.yml   # Tier 2 (INFRA-224): includes deploy.gitlab-ci.yml
 
 variables:
   DEPLOY_PROJECT: lost
